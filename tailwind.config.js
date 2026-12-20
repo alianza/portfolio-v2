@@ -18,6 +18,8 @@ module.exports = {
       },
       screens: {
         xs: '480px',
+        name: '620px',
+        nameFull: '720px',
       },
       boxShadow: {
         cmsPreviewFrame: '0 0 0 64px',

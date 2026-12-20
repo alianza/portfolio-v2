@@ -43,7 +43,8 @@ export default function Header({}) {
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between rounded-2xl border border-neutral-50/10 bg-neutral-950/85 px-3 text-neutral-50 shadow-[0_12px_40px_rgba(23,23,23,0.18)] backdrop-blur-xl sm:px-4">
         <Link href="/" className="flex items-center gap-2.5 whitespace-nowrap font-semibold">
           <span className="grid size-9 place-items-center rounded-xl bg-teal-500 text-sm text-neutral-50">JW</span>
-          <span className="hidden sm:inline">Jan-Willem van Bremen</span>
+          <span className="hidden name:inline nameFull:hidden">J.W. van Bremen</span>
+          <span className="hidden nameFull:inline">Jan-Willem van Bremen</span>
         </Link>
 
         <button
