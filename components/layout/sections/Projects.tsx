@@ -3,6 +3,7 @@ import ProjectPreview from '@/components/previews/ProjectPreview';
 import { getProjects } from '@/lib/services/projectsService';
 import TransitionScroll from '@/components/transitionScroll/TransitionScroll';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
 export const initialNumShownProjects = 6;
 
@@ -11,17 +12,20 @@ async function Projects({ shownProjects = initialNumShownProjects }: { shownProj
   const allProjectsVisible = projects.length <= shownProjects;
 
   return (
-    <section className="w-full">
+    <section id="experiences" className="scroll-mt-28">
       <TransitionScroll
         baseStyle={{ ...baseStyle, transitionDuration: '1s' }}
         hiddenStyle={{ ...hiddenStyle, transform: 'none' }}
       >
-        <h2 id="experiences" className="my-5 text-center text-4xl font-bold sm:text-left">
-          Experiences & Projects
-        </h2>
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-2xl">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-teal-700">Selected work</p>
+            <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">Experiences & projects</h2>
+          </div>
+        </div>
       </TransitionScroll>
 
-      <div className="mb-4 grid h-full w-full grid-cols-1 grid-rows-1 gap-8 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {projects.slice(0, shownProjects).map((project) => (
           <ProjectPreview key={project.id} project={project} />
         ))}
@@ -30,18 +34,18 @@ async function Projects({ shownProjects = initialNumShownProjects }: { shownProj
         ))}
       </div>
 
-      <TransitionScroll baseStyle={baseStyle} hiddenStyle={hiddenStyle} className="flex justify-center">
+      <TransitionScroll baseStyle={baseStyle} hiddenStyle={hiddenStyle} className="mt-8 flex justify-center">
         {allProjectsVisible ? (
-          <Link className="button button-green" href={`/projects`}>
-            See all...
+          <Link className="inline-flex h-11 items-center gap-2 rounded-xl bg-teal-600 px-5 text-sm font-semibold text-neutral-50 shadow-sm transition hover:bg-teal-500" href={`/projects`}>
+            See all projects <ArrowRight className="size-4" />
           </Link>
         ) : (
           <Link
-            className="button button-green"
+            className="inline-flex h-11 items-center gap-2 rounded-xl bg-teal-600 px-5 text-sm font-semibold text-neutral-50 shadow-sm transition hover:bg-teal-500"
             scroll={false}
             href={`?shownProjects=${shownProjects + initialNumShownProjects}`}
           >
-            See more...
+            See more <ArrowRight className="size-4" />
           </Link>
         )}
       </TransitionScroll>

@@ -2,6 +2,7 @@
 
 import { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
+import { Menu, X } from 'lucide-react';
 import { disableScroll, enableScroll } from '@/lib/utils';
 import { useNetlifyIdentityRedirect } from '@/lib/customHooks';
 import MenuList from '@/components/layout/layout/header/MenuList';
@@ -21,16 +22,21 @@ export default function Header({}) {
   const toggleMenu = () => setMenuOpen((wasOpen) => !wasOpen);
 
   return (
-    <header className="fixed top-0 z-10 flex h-header w-full items-center justify-between gap-2 bg-neutral-800 bg-opacity-65 px-4 text-neutral-50 backdrop-blur-lg">
-      <Link href="/" className="link whitespace-nowrap text-3xl font-extrabold">
-        <h1 className="sm:hidden">J.W.</h1>
-        <h1 className="hidden sm:block md:hidden">J.W. van Bremen</h1>
-        <h1 className="hidden md:block">Jan-Willem van Bremen</h1>
-      </Link>
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between rounded-2xl border border-neutral-50/10 bg-neutral-950/85 px-3 text-neutral-50 shadow-[0_12px_40px_rgba(23,23,23,0.18)] backdrop-blur-xl sm:px-4">
+        <Link href="/" className="flex items-center gap-2.5 whitespace-nowrap font-semibold">
+          <span className="grid size-9 place-items-center rounded-xl bg-teal-500 text-sm text-neutral-50">JW</span>
+          <span className="hidden sm:inline">Jan-Willem van Bremen</span>
+        </Link>
 
-      <button className="hoverStrong z-30 text-3xl hover:duration-75 xs:hidden" onClick={toggleMenu}>
-        {!menuOpen ? '☰' : '✕'}
-      </button>
+        <button
+          className="grid size-10 place-items-center rounded-xl text-neutral-200 transition hover:bg-neutral-50/10 xs:hidden"
+          onClick={toggleMenu}
+          aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
+          aria-expanded={menuOpen}
+        >
+          {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+        </button>
 
       <nav
         style={{
@@ -51,6 +57,7 @@ export default function Header({}) {
           <MenuList />
         </Suspense>
       </nav>
+      </div>
     </header>
   );
 }

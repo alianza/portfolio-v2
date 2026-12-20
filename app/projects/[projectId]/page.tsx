@@ -28,8 +28,10 @@ async function Project({ params }: { params: Promise<{ projectId: string }> }) {
   );
 
   return (
-    <div className="mx-auto mt-header max-w-screen-xl p-2 sm:p-6">
-      <MdContent content={project} />
+    <div className="mx-auto max-w-5xl px-4 pb-20 pt-28 sm:px-6 lg:px-8">
+      <div className="overflow-hidden rounded-3xl border border-neutral-200/60 bg-neutral-50 p-5 shadow-sm dark:border-neutral-800 dark:bg-neutral-900 sm:p-8">
+        <MdContent content={project} />
+      </div>
     </div>
   );
 }

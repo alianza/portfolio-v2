@@ -4,25 +4,6 @@
   // as in global.scss
 }
 
-@mixin widgetStyles {
-  .video-container {
-    @apply relative my-4 w-full;
-    padding-bottom: 56.25%;
-
-    .youtube-embed {
-      @apply absolute left-0 top-0 h-full w-full border-0;
-    }
-  }
-
-  .images-grid {
-    @apply grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-4;
-
-    img {
-      @apply m-0 w-full sm:last:odd:col-span-2;
-    }
-  }
-}
-
 .startEndDateLabel {
   @apply flex flex-wrap items-center gap-1;
 
@@ -32,14 +13,32 @@
 }
 
 .content {
-  @apply prose relative mx-auto my-4 antialiased lg:prose-xl dark:prose-invert;
+  @apply prose relative mx-auto my-4 max-w-4xl text-neutral-700 antialiased lg:prose-lg dark:prose-invert dark:text-neutral-200;
+
+  h1,
+  h2,
+  h3,
+  h4,
+  strong {
+    @apply text-neutral-900 dark:text-neutral-50;
+  }
+
+  p,
+  li,
+  blockquote {
+    @apply text-neutral-700 dark:text-neutral-200;
+  }
+
+  a {
+    @apply text-teal-700 dark:text-teal-300;
+  }
 
   .metaData {
     @apply mb-2 flex w-full items-center justify-between;
   }
 
   .mainTitle {
-    @apply m-0 text-6xl;
+    @apply m-0 text-4xl tracking-tight sm:text-5xl;
   }
 
   .thumbnail {
@@ -101,8 +100,31 @@
       }
     }
 
-    // Netlify CMS widget styles
-    @include widgetStyles;
+    :global(.video-container) {
+      @apply relative my-4 w-full;
+      padding-bottom: 56.25%;
+    }
 
+    :global(.video-container .youtube-embed) {
+      @apply absolute left-0 top-0 h-full w-full border-0;
+    }
+
+    :global(.images-grid) {
+      @apply grid grid-cols-1 gap-4;
+    }
+
+    :global(.images-grid img) {
+      @apply m-0 h-auto w-full rounded-lg object-cover;
+    }
+
+    @media (min-width: 640px) {
+      :global(.images-grid) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      :global(.images-grid img:nth-child(odd):last-child) {
+        grid-column: 1 / -1;
+      }
+    }
   }
 }

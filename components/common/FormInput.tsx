@@ -1,7 +1,6 @@
 'use client';
 
 import { capitalize } from '@/lib/utils';
-import { useEffect, useRef, useState } from 'react';
 
 interface FormInputProps {
   id: string;
@@ -20,32 +19,21 @@ function FormInput({
   inputClassName = '',
   required = true,
 }: FormInputProps) {
-  const labelRef = useRef<HTMLLabelElement | null>(null);
-  const [labelWidth, setLabelWidth] = useState(0);
-  const [style, setStyle] = useState({});
-
-  useEffect(() => {
-    if (labelRef.current && !labelWidth) setLabelWidth(labelRef.current.offsetWidth + 6); // Determine label width to set textIndent
-  }, [labelWidth]);
-
   const placeholder = capitalize(id);
   const sharedProps = {
-    style,
-    className: `inputAnimation peer ${inputClassName}`,
+    className: `w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-neutral-950 outline-none transition placeholder:text-neutral-400 focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-50 ${inputClassName}`,
     name: id,
     placeholder,
     id,
     required,
-    onFocus: () => setStyle({ textIndent: '0' }),
-    onBlur: () => setStyle({ textIndent: `${labelWidth}px` }),
   };
 
   return (
     <div className={`relative ${className}`}>
-      {textarea ? <textarea {...sharedProps} /> : <input {...sharedProps} type={type} />}
-      <label ref={labelRef} htmlFor={id} className="labelAnimation">
+      <label htmlFor={id} className="mb-2 block text-sm font-semibold text-neutral-800 dark:text-neutral-200">
         {placeholder}
       </label>
+      {textarea ? <textarea {...sharedProps} /> : <input {...sharedProps} type={type} />}
     </div>
   );
 }

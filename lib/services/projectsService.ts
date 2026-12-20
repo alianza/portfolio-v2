@@ -39,12 +39,11 @@ async function parseProject(fileName: string, options: ProjectOptions = { conten
     parsedProject.content = '';
   }
 
-  const project = {
+  return {
     ...parsedProject.data,
     id: fileName.replace('.md', ''),
     content: parsedProject.content,
   } as Project;
-  return project;
 }
 
 export async function getProjects(options: ProjectOptions = { content: true, limit: 0 }): Promise<Project[]> {
@@ -65,7 +64,7 @@ export async function getProjects(options: ProjectOptions = { content: true, lim
 
 export async function getProjectIds(): Promise<string[]> {
   const fileNames = await fs.readdir(projectsUri).catch(() => []);
-  return fileNames.map((fileName) => fileName.replace('.md', ''));
+  return fileNames.map((fileName: string) => fileName.replace('.md', ''));
 }
 
 export async function getProject(projectId: string, options: ProjectOptions = { content: true }): Promise<Project> {

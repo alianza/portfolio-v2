@@ -32,3 +32,15 @@ pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+## Contact form
+
+The contact form sends email through [Resend](https://resend.com/) using the server route at `/api/contact`.
+
+Set these environment variables locally and in Vercel:
+
+- `RESEND_API_KEY` — API key from Resend
+- `CONTACT_FROM_EMAIL` — verified sender address, for example `Portfolio <contact@your-domain.com>`
+- `CONTACT_TO_EMAIL` — destination inbox
+
+The sender domain must be verified in Resend before the form is used in production.

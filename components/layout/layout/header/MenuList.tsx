@@ -12,7 +12,7 @@ function MenuList({ className = '' }: { className?: string }) {
   const shownProjects = useSearchParams().get('shownProjects');
 
   return (
-    <ul className={`${className} flex flex-nowrap justify-between gap-4 whitespace-nowrap font-medium sm:gap-2`}>
+    <ul className={`${className} flex flex-nowrap items-center justify-between gap-1 whitespace-nowrap text-sm font-medium`}>
       {menuDef.map(([href, text]) => (
         <li key={href}>
           <Link
@@ -21,7 +21,7 @@ function MenuList({ className = '' }: { className?: string }) {
               ...(shownProjects && { query: { shownProjects } }),
               hash: href.split('#')[1], // Add hash if it exists
             }}
-            className="link py-4"
+            className="rounded-lg px-3 py-2 text-neutral-300 transition hover:bg-neutral-50/10 hover:text-neutral-50"
           >
             <span className="shadow-2xl">{text}</span>
           </Link>

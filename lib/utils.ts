@@ -1,3 +1,10 @@
+import { clsx, type ClassValue } from 'clsx';
+import { twMerge } from 'tailwind-merge';
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
+
 export const baseStyle = { transitionDuration: '650ms', transitionTimingFunction: 'ease-out' };
 
 export const hiddenStyle = { opacity: 0, transform: 'translateY(3em)', filter: 'blur(4px)' };

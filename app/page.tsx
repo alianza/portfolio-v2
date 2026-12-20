@@ -10,7 +10,7 @@ async function Page({ searchParams }: { searchParams: Promise<{ shownProjects?: 
   return (
     <>
       <CoverVideo />
-      <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-12 p-4 sm:px-12">
+      <div className="mx-auto flex max-w-7xl flex-col gap-24 px-4 py-20 sm:px-6 lg:gap-32 lg:px-8">
         <div className="sr-only">Anchor</div>
         <AboutMe />
         <Projects shownProjects={shownProjects} />

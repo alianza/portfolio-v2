@@ -5,12 +5,13 @@ async function projectPage({}) {
   const projects = await getProjects({ content: false });
 
   return (
-    <div className="mx-auto mt-header flex max-w-5xl flex-col items-center justify-between gap-12 p-4 sm:px-12">
+    <div className="mx-auto min-h-screen max-w-7xl px-4 pb-20 pt-28 sm:px-6 lg:px-8">
       <section className="w-full">
-        <h2 id="experiences" className="my-5 text-center text-4xl font-bold sm:text-left">
-          Experiences & Projects
-        </h2>
-        <div className="grid h-full w-full grid-cols-1 grid-rows-1 gap-4 md:grid-cols-3">
+        <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-teal-700">Portfolio</p>
+        <h1 className="max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+          Experiences & projects
+        </h1>
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => (
             <ProjectPreview key={project.id} project={project} />
           ))}
