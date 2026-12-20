@@ -1,21 +1,30 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ElementType,
+  type ReactNode,
+} from 'react';
 import styles from './styles.module.css';
-import PropTypes from 'prop-types';
 
-let TransitionScrollTypes = (TransitionScroll.propTypes = {
-  threshold: PropTypes.number, // The percentage of the element that needs to be in view before the animation is triggered
-  reAnimate: PropTypes.bool, // Whether the element will animate again once it is scrolled out of view and back in
-  children: PropTypes.node.isRequired, // The element to animate, and it's children
-  callBackBefore: PropTypes.func, // A callback to be called when the element is in view
-  callBackAfter: PropTypes.func, // A callback to be called when the element is in view
-  baseStyle: PropTypes.object, // The base style of the element
-  hiddenStyle: PropTypes.object, // The style of the element when it is not intersecting with the page
-  showStyle: PropTypes.object, // The style of the element when it is intersecting with the page
-  className: PropTypes.string, // Additional class names to be added to the element
-  as: PropTypes.string, // The element to be used as the wrapper
-});
+interface TransitionScrollProps {
+  threshold?: number;
+  reAnimate?: boolean;
+  children: ReactNode;
+  callBackBefore?: (entry: IntersectionObserverEntry) => void;
+  callBackAfter?: (entry: IntersectionObserverEntry) => void;
+  baseStyle?: CSSProperties;
+  hiddenStyle?: CSSProperties;
+  showStyle?: CSSProperties;
+  className?: string;
+  as?: ElementType;
+  [key: string]: unknown;
+}
 
 /**
  *
@@ -41,8 +50,8 @@ function TransitionScroll({
   threshold = 0,
   reAnimate = false,
   children,
-  callBackBefore = (entry) => {},
-  callBackAfter = (entry) => {},
+  callBackBefore = () => {},
+  callBackAfter = () => {},
   baseStyle = {},
   hiddenStyle = {
     opacity: 0.5,
@@ -57,8 +66,8 @@ function TransitionScroll({
   className = '',
   as = 'div',
   ...props
-}) {
-  const elementRef = useRef(null);
+}: TransitionScrollProps) {
+  const elementRef = useRef<HTMLElement | null>(null);
   const [style, setStyle] = useState(Object.assign({}, baseStyle, hiddenStyle));
   const [didCallBack, setDidCallBack] = useState(false);
 
@@ -74,15 +83,15 @@ function TransitionScroll({
   );
 
   const toggleElement = useCallback(
-    (entry, observer) => {
+    (entry: IntersectionObserverEntry, observer: IntersectionObserver | null) => {
       if (entry.isIntersecting) {
         setStyle(Object.assign({}, baseStyle, showStyle));
         if (!reAnimate) {
-          observer.unobserve(entry.target);
+          observer?.unobserve(entry.target);
         }
         if (!didCallBack) {
           callBackBefore(entry);
-          const transitionDuration = getComputedStyle(entry.target).transitionDuration.replace('s', '') * 1000;
+          const transitionDuration = Number.parseFloat(getComputedStyle(entry.target).transitionDuration) * 1000;
           setTimeout(() => callBackAfter(entry), transitionDuration);
           setDidCallBack(true);
         }
@@ -95,7 +104,7 @@ function TransitionScroll({
   );
 
   useEffect(() => {
-    let observer;
+    let observer: IntersectionObserver | null = null;
 
     if ('IntersectionObserver' in window) {
       observer = new IntersectionObserver(
@@ -105,7 +114,10 @@ function TransitionScroll({
 
       observer.observe(elementRef.current);
     } else {
-      toggleElement({ isIntersecting: true }, null);
+      toggleElement({
+        isIntersecting: true,
+        target: elementRef.current,
+      } as unknown as IntersectionObserverEntry, null);
     }
 
     return () => observer?.disconnect();

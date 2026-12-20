@@ -2,7 +2,7 @@ import { Marked } from 'marked';
 import { markedHighlight } from 'marked-highlight';
 import hljs from 'highlight.js';
 
-let markedInstance;
+let markedInstance: Marked | null = null;
 
 export function ensureMarkedInstance() {
   if (markedInstance) return markedInstance;

@@ -8,7 +8,7 @@ const menuDef = [
   ['/#contact', 'Contact'],
 ];
 
-function MenuList({ className }) {
+function MenuList({ className = '' }: { className?: string }) {
   const shownProjects = useSearchParams().get('shownProjects');
 
   return (

@@ -1,27 +1,38 @@
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
+
+declare global {
+  interface Window {
+    netlifyIdentity?: {
+      on(event: 'init', callback: (user: unknown | null) => void): void;
+      on(event: 'login', callback: () => void): void;
+    };
+  }
+}
 
 export function useNetlifyIdentityRedirect() {
+  const router = useRouter();
+
   useEffect(() => {
     if (window.netlifyIdentity) {
       window.netlifyIdentity.on('init', (user) => {
         if (!user) {
           window.netlifyIdentity.on('login', () => {
-            document.location.href = '/admin/';
+            router.push('/admin/');
           });
         }
       });
     }
-  }, []);
+  }, [router]);
 }
 
 export function useDarkMode(options = { initialMode: null }) {
-  const [darkMode, setDarkMode] = useState(options.initialMode);
+  const [darkMode, setDarkMode] = useState<boolean | null>(() =>
+    typeof window === 'undefined' ? options.initialMode : window.matchMedia('(prefers-color-scheme: dark)').matches,
+  );
 
   useEffect(() => {
     const darkModeMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    const darkModeOn = darkModeMediaQuery.matches;
-
-    setDarkMode(darkModeOn);
 
     const darkModeListener = (e) => setDarkMode(e.matches);
     darkModeMediaQuery.addEventListener('change', darkModeListener);

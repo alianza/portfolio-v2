@@ -2,8 +2,10 @@ import contentStyles from './mdContent.module.scss';
 import StartEndDateLabel from '@/components/common/StartEndDateLabel';
 import Image from 'next/image';
 import ArticleContent from '@/components/mdContent/ArticleContent';
+import { blurDataURL } from '@/lib/utils';
+import type { Project } from '@/lib/services/projectsService';
 
-const MdContent = ({ content: { title, date, startDate, endDate, thumbnail, content }, noDate }) => {
+const MdContent = ({ content: { title, date, startDate, endDate, thumbnail, content }, noDate = false }: { content: Project; noDate?: boolean }) => {
   if (!content) {
     content = `<h1>Article for ${title} not written yet...</h1>
     <p>Check back later!</p>`;
@@ -26,7 +28,7 @@ const MdContent = ({ content: { title, date, startDate, endDate, thumbnail, cont
           alt={`${title} thumbnail`}
           src={thumbnail}
           placeholder="blur"
-          blurDataURL={`/_next/image?url=${thumbnail}&w=16&q=1`}
+          blurDataURL={blurDataURL}
         />
       )}
       <ArticleContent content={content} />

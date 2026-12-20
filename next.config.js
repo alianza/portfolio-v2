@@ -8,6 +8,13 @@ const withBundleAnalyzer = bundleAnalyzer({
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  images: {
+    qualities: [75, 100],
+  },
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
 };
 
 buildCmsConfig();

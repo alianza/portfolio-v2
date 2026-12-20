@@ -1,30 +1,34 @@
 export default class Accordion {
-  constructor(el) {
-    this.el = el; // <details> element
-    this.summary = el.querySelector('summary'); // <summary> element
-    this.content = el.querySelector('div'); // <div> element
+  private el: HTMLDetailsElement;
+  private summary: HTMLElement;
+  private content: HTMLElement;
+  private contentPadding: number;
+  private animDuration = 500;
+  private animation: Animation | null = null;
+  private isClosing = false;
+  private isExpanding = false;
 
+  constructor(el: HTMLDetailsElement) {
+    this.el = el;
+    this.summary = el.querySelector('summary') as HTMLElement;
+    this.content = el.querySelector('div') as HTMLElement;
     this.contentPadding = this.getContentPadding();
-    this.animDuration = 500; // (ms)
 
-    this.animation = null;
-    this.isClosing = false;
-    this.isExpanding = false;
     if (!this.el.hasAttribute('data-accordion')) {
       this.el.setAttribute('data-accordion', '');
-      this.summary.addEventListener('click', (e) => this.onDetailsClick(e)); // Only add event listener once
+      this.summary.addEventListener('click', (event) => this.onDetailsClick(event));
     }
   }
 
-  getContentPadding() {
+  private getContentPadding() {
     const contentStyle = window.getComputedStyle(this.content);
     return (
-      parseInt(contentStyle.marginTop.replace('px', ''), 10) + parseInt(contentStyle.marginBottom.replace('px', ''), 10)
+      Number.parseInt(contentStyle.marginTop, 10) + Number.parseInt(contentStyle.marginBottom, 10)
     );
   }
 
-  onDetailsClick(e) {
-    e.preventDefault();
+  private onDetailsClick(event: MouseEvent) {
+    event.preventDefault();
     this.el.style.overflow = 'hidden';
     if (this.isClosing || !this.el.open) {
       this.open();
@@ -33,58 +37,50 @@ export default class Accordion {
     }
   }
 
-  shrink() {
+  private shrink() {
     this.isClosing = true;
-
     const startHeight = `${this.el.offsetHeight - this.contentPadding + 8}px`;
     const endHeight = `${this.summary.offsetHeight}px`;
 
-    if (this.animation) {
-      this.animation.cancel();
-    }
-
+    this.animation?.cancel();
     this.animation = this.el.animate(
       { height: [startHeight, endHeight] },
       { duration: this.animDuration, easing: 'ease-in-out' },
     );
-
     this.animation.onfinish = () => this.onAnimationFinish(false);
-    this.animation.oncancel = () => (this.isClosing = false);
+    this.animation.oncancel = () => {
+      this.isClosing = false;
+    };
   }
 
-  open() {
+  private open() {
     this.el.style.height = `${this.el.offsetHeight}px`;
     this.el.open = true;
     window.requestAnimationFrame(() => this.expand());
   }
 
-  expand() {
+  private expand() {
     this.isExpanding = true;
     const startHeight = `${this.el.offsetHeight}px`;
-    const endHeight = `${this.summary.offsetHeight + this.content.offsetHeight + this.contentPadding - 8}px`; // + 16px (1em) for padding
+    const endHeight = `${this.summary.offsetHeight + this.content.offsetHeight + this.contentPadding - 8}px`;
 
-    if (this.animation) {
-      this.animation.cancel();
-    }
-
+    this.animation?.cancel();
     this.animation = this.el.animate(
       { height: [startHeight, endHeight] },
       { duration: this.animDuration, easing: 'ease-in-out' },
     );
-
     this.animation.onfinish = () => this.onAnimationFinish(true);
-    this.animation.oncancel = () => (this.isExpanding = false);
+    this.animation.oncancel = () => {
+      this.isExpanding = false;
+    };
   }
 
-  onAnimationFinish(open) {
+  private onAnimationFinish(open: boolean) {
     this.el.open = open;
     this.animation = null;
     this.isClosing = false;
     this.isExpanding = false;
     this.el.style.height = '';
     this.el.style.overflow = '';
-    // if (open) {
-    //   this.summary.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'start' }); // Scroll to start of accordion
-    // }
   }
 }

@@ -11,7 +11,11 @@ export default function Header({}) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    menuOpen ? disableScroll() : enableScroll();
+    if (menuOpen) {
+      disableScroll();
+    } else {
+      enableScroll();
+    }
   }, [menuOpen]);
 
   const toggleMenu = () => setMenuOpen((wasOpen) => !wasOpen);

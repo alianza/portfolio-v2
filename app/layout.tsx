@@ -14,7 +14,7 @@ export const metadata = {
   description: config.siteDescription,
 };
 
-function RootLayout({ children }) {
+function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className="scroll-pt-[6em]">
       <Script strategy="lazyOnload" src="https://identity.netlify.com/v1/netlify-identity-widget.js" />

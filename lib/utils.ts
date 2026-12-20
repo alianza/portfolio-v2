@@ -2,9 +2,12 @@ export const baseStyle = { transitionDuration: '650ms', transitionTimingFunction
 
 export const hiddenStyle = { opacity: 0, transform: 'translateY(3em)', filter: 'blur(4px)' };
 
-export function getYearsSinceDate(dateString) {
+export const blurDataURL =
+  'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/Sc3aNAAAAABJRU5ErkJggg==';
+
+export function getYearsSinceDate(dateString: string) {
   const now = new Date();
-  const diff = Math.abs(now - new Date(dateString));
+  const diff = Math.abs(now.getTime() - new Date(dateString).getTime());
   return Math.floor(diff / (1000 * 60 * 60 * 24 * 365)); // Years since date
 }
 

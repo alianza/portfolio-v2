@@ -18,7 +18,7 @@ export default function Footer({}) {
         </Link>
       </p>
       <div className="my-2 flex flex-wrap gap-4 sm:flex-nowrap">
-        {config.accounts.map(({ name, url, icon }) => (
+        {config.accounts.map(({ name, url }) => (
           <a className="link" {...getProps(url)} key={name} href={url}>
             {name}
           </a>

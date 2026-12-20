@@ -1,7 +1,12 @@
-import PropTypes from 'prop-types';
 import contentStyles from '../mdContent/mdContent.module.scss';
 
-export default function StartEndDateLabel({ startDate, endDate, centered }) {
+interface StartEndDateLabelProps {
+  startDate: string;
+  endDate?: string;
+  centered?: boolean;
+}
+
+export default function StartEndDateLabel({ startDate, endDate, centered = false }: StartEndDateLabelProps) {
   return (
     <div className={`${contentStyles.startEndDateLabel} ${centered ? 'justify-center' : ''}`}>
       <time>{startDate}</time>
@@ -10,8 +15,3 @@ export default function StartEndDateLabel({ startDate, endDate, centered }) {
     </div>
   );
 }
-
-StartEndDateLabel.propTypes = {
-  startDate: PropTypes.string.isRequired,
-  endDate: PropTypes.string,
-};

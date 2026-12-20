@@ -1,13 +1,14 @@
-import { hiddenStyle, baseStyle } from '@/lib/utils';
+import { hiddenStyle, baseStyle, blurDataURL } from '@/lib/utils';
 import Link from 'next/link';
 import Image from 'next/image';
 import StartEndDateLabel from '@/components/common/StartEndDateLabel';
 import TransitionScroll from '@/components/transitionScroll/TransitionScroll';
+import type { Project } from '@/lib/services/projectsService';
 
 const pseudoElementBaseClass =
   'after:bg-48px bg-no-repeat after:absolute after:left-1 after:top-1 after:h-12 after:w-12  after:object-cover after:drop-shadow-xl after:content-[""] after:pointer-events-none';
 
-export default function ProjectPreview({ project, preLoad }) {
+export default function ProjectPreview({ project, preLoad = false }: { project: Project; preLoad?: boolean }) {
   const { id, thumbnail, type, title, startDate, endDate, description } = project;
   let projectTypeImageBgClass = '';
   let className = '';
@@ -47,7 +48,7 @@ export default function ProjectPreview({ project, preLoad }) {
           height={500}
           src={thumbnail}
           placeholder="blur"
-          blurDataURL={`/_next/image?url=${thumbnail}&w=16&q=1`}
+          blurDataURL={blurDataURL}
         />
       </Link>
       <div className="my-1">

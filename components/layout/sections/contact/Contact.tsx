@@ -22,13 +22,17 @@ const Contact = ({}) => {
           data-netlify="true"
         >
           <input type="hidden" name="form-name" value="contact" />
-          <FormInput input={<input id="name" className="h-12 w-full p-2" />} />
+          <FormInput id="name" inputClassName="h-12 w-full p-2" />
           <FormInput
-            input={<textarea id="message" className="max-h-96 min-h-[100%] w-full p-2 py-3" />}
+            id="message"
+            textarea
+            inputClassName="max-h-96 min-h-[100%] w-full p-2 py-3"
             className="row-span-2"
           />
           <FormInput
-            input={<input id="email" className="mt-auto h-12 w-full p-2" />}
+            id="email"
+            type="email"
+            inputClassName="mt-auto h-12 w-full p-2"
             className="order-first sm:order-none"
           />
 

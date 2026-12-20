@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 
-function AboutImage({ title, media, fallbackMedia }) {
+function AboutImage({ title, media, fallbackMedia }: { title: string; media: string; fallbackMedia?: string }) {
   return (
     <Image
       key={title}
@@ -10,9 +10,10 @@ function AboutImage({ title, media, fallbackMedia }) {
       alt={title}
       {...(fallbackMedia && {
         onError(e) {
-          e.target.onerror = null;
-          e.target.src = fallbackMedia;
-          e.target.srcset = fallbackMedia;
+          const target = e.currentTarget;
+          target.onerror = null;
+          target.src = fallbackMedia;
+          target.srcset = fallbackMedia;
         },
       })}
       className="w-full rounded shadow-lg"

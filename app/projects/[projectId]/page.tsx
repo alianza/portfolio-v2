@@ -8,8 +8,9 @@ export async function generateStaticParams() {
   return projectIds.map((projectId) => ({ projectId }));
 }
 
-export async function generateMetadata({ params }) {
-  const project = await getProject(params.projectId);
+export async function generateMetadata({ params }: { params: Promise<{ projectId: string }> }) {
+  const { projectId } = await params;
+  const project = await getProject(projectId);
 
   return {
     title: `${config.siteTitle} ${project.title}`,
@@ -17,8 +18,9 @@ export async function generateMetadata({ params }) {
   };
 }
 
-async function Project({ params }) {
-  const project = await getProject(params.projectId);
+async function Project({ params }: { params: Promise<{ projectId: string }> }) {
+  const { projectId } = await params;
+  const project = await getProject(projectId);
 
   project.content = project.content.replaceAll(
     /<a href="([^"]+)">/g,

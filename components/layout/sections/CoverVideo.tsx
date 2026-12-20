@@ -1,5 +1,5 @@
 const CoverVideo = () => {
-  const videoId = Math.floor(Math.random() * 2) + 1; // 1 or 2
+  const videoId = 1;
 
   return (
     <div className="w-full">

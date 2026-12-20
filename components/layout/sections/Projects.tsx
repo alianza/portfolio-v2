@@ -6,7 +6,7 @@ import Link from 'next/link';
 
 export const initialNumShownProjects = 6;
 
-async function Projects({ shownProjects = initialNumShownProjects }) {
+async function Projects({ shownProjects = initialNumShownProjects }: { shownProjects?: number }) {
   const projects = await getProjects({ content: false });
   const allProjectsVisible = projects.length <= shownProjects;
 
