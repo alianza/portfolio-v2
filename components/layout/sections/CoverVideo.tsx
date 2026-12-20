@@ -59,8 +59,6 @@ const CoverVideo = () => {
               height={512}
               priority
               className="aspect-square w-full rounded-[1.4rem] object-cover"
-              placeholder="blur"
-              blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/Sc3aNAAAAABJRU5ErkJggg=="
             />
             <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between rounded-2xl border border-neutral-50/10 bg-neutral-950/75 px-4 py-3 backdrop-blur-lg">
               <div>

@@ -1,4 +1,4 @@
-import { hiddenStyle, baseStyle, blurDataURL } from '@/lib/utils';
+import { hiddenStyle, baseStyle } from '@/lib/utils';
 import Link from 'next/link';
 import Image from 'next/image';
 import StartEndDateLabel from '@/components/common/StartEndDateLabel';
@@ -31,8 +31,6 @@ export default function ProjectPreview({ project, preLoad = false }: { project: 
           width={500}
           height={500}
           src={thumbnail}
-          placeholder="blur"
-          blurDataURL={blurDataURL}
           />
           <span className="absolute left-3 top-3 rounded-full border border-neutral-50/50 bg-neutral-50/90 px-2.5 py-1 text-xs font-semibold text-neutral-800 backdrop-blur">
             {type}
