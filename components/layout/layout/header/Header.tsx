@@ -2,6 +2,7 @@
 
 import { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
+import { createPortal } from 'react-dom';
 import { Menu, X } from 'lucide-react';
 import { disableScroll, enableScroll } from '@/lib/utils';
 import { useNetlifyIdentityRedirect } from '@/lib/customHooks';
@@ -20,8 +21,24 @@ export default function Header({}) {
   }, [menuOpen]);
 
   const toggleMenu = () => setMenuOpen((wasOpen) => !wasOpen);
+  const mobileMenu =
+    menuOpen && typeof document !== 'undefined'
+      ? createPortal(
+          <nav
+            className="fixed inset-0 z-[200] grid h-[100dvh] w-screen place-items-center overflow-hidden bg-neutral-950/90 backdrop-blur-xl p-0 xs:hidden"
+            aria-label="Mobile navigation"
+            onClick={toggleMenu}
+          >
+            <Suspense fallback={<div className="text-neutral-50">Loading...</div>}>
+              <MenuList className="mx-auto flex w-full max-w-sm flex-col items-center justify-center gap-2 text-center text-2xl" />
+            </Suspense>
+          </nav>,
+          document.body,
+        )
+      : null;
 
   return (
+    <>
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between rounded-2xl border border-neutral-50/10 bg-neutral-950/85 px-3 text-neutral-50 shadow-[0_12px_40px_rgba(23,23,23,0.18)] backdrop-blur-xl sm:px-4">
         <Link href="/" className="flex items-center gap-2.5 whitespace-nowrap font-semibold">
@@ -38,20 +55,6 @@ export default function Header({}) {
           {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
 
-      <nav
-        style={{
-          opacity: menuOpen ? 1 : 0,
-          pointerEvents: menuOpen ? 'auto' : 'none',
-          visibility: menuOpen ? 'visible' : 'hidden',
-        }}
-        className="absolute left-0 top-0 z-20 flex h-screen w-full items-center justify-center bg-neutral-900 bg-opacity-80 text-3xl transition-[opacity,visibility] xs:hidden"
-        onClick={toggleMenu}
-      >
-        <Suspense fallback={<div>Loading...</div>}>
-          <MenuList className="-mt-32 flex-col" />
-        </Suspense>
-      </nav>
-
       <nav className="hidden xs:block">
         <Suspense fallback={<div>Loading...</div>}>
           <MenuList />
@@ -59,5 +62,7 @@ export default function Header({}) {
       </nav>
       </div>
     </header>
+    {mobileMenu}
+    </>
   );
 }
